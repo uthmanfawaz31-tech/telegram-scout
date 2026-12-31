@@ -23,8 +23,8 @@ class Settings(BaseSettings):
     TELEGRAM_API_HASH: str = ""
 
     # ANTI-SPAM BROADCAST DEFAULTS
-    # Default 60 seconds (1 minute difference between groups)
-    DEFAULT_BROADCAST_DELAY_SECONDS: int = 60
+    # Default 25 seconds between groups
+    DEFAULT_BROADCAST_DELAY_SECONDS: int = 25
     MIN_JITTER_SECONDS: int = 55
     MAX_JITTER_SECONDS: int = 68
     TYPING_SIMULATION_SECONDS: float = 3.5

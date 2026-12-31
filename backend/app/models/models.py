@@ -58,7 +58,7 @@ class Campaign(Base):
     failed_count = Column(Integer, default=0)
     current_target_name = Column(String, nullable=True)
     current_index = Column(Integer, default=0)
-    delay_seconds = Column(Integer, default=60) # 1-minute default timing
+    delay_seconds = Column(Integer, default=25) # 25-second default timing
     use_jitter = Column(Boolean, default=True) # human-like timing jitter
     target_chat_ids = Column(Text, nullable=True) # JSON list of target chat IDs for persistent resume
     media_path = Column(String, nullable=True) # local file path for Telegram send_file
