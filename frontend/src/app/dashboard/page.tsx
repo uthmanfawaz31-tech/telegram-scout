@@ -2100,7 +2100,7 @@ function NewCampaignModal({
                     use_jitter: useJitter,
                     chat_ids: initialSelectedIds.length > 0 ? initialSelectedIds : null,
                     media_path: mediaPath,
-                    media_url: mediaUrl
+                    media_url: mediaUrl && mediaUrl.startsWith("data:") ? null : mediaUrl
                 }),
             });
             const data = await res.json();
@@ -2412,6 +2412,10 @@ function TemplateEditorModal({
             setError("Template message text is required");
             return;
         }
+        if (mediaUrl && mediaUrl.startsWith("data:") && !mediaPath) {
+            setError("Please wait for the media upload to finish before saving.");
+            return;
+        }
         if (asNewCopy) {
             setSavingCopy(true);
         } else {
@@ -2432,7 +2436,7 @@ function TemplateEditorModal({
                     name: templateName,
                     message_text: cleanMsg,
                     media_path: mediaPath,
-                    media_url: mediaUrl
+                    media_url: mediaUrl && mediaUrl.startsWith("data:") ? null : mediaUrl
                 })
             });
             if (!res.ok) {
@@ -2903,7 +2907,7 @@ function EditCampaignMessageModal({
                     message_text: cleanMsg,
                     delay_seconds: Number(delaySeconds),
                     media_path: mediaPath,
-                    media_url: mediaUrl
+                    media_url: mediaUrl && mediaUrl.startsWith("data:") ? null : mediaUrl
                 })
             });
             const data = await res.json();
